@@ -65,11 +65,12 @@
 .win-check { width: 58px; height: 58px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; font-size: 30px; }
 .win-banner h1 { margin: 0; font-size: 29px; }
 .win-banner p { margin: 7px 0 0; color: #e0eee2; font-size: 15px; }
-.score-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.score-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .score-grid > div { display: flex; flex-direction: column; gap: 8px; padding: 17px; border: 1px solid var(--match-line); background: var(--match-white); }
 .score-grid .eyebrow { margin: 0; font-size: 9px; }
 .score-grid strong { color: var(--match-green-dark); font: 500 23px var(--match-mono); }
 .winner-note { margin: 18px 0 24px; color: var(--match-muted); font-size: 13px; }
+.attempt-note { margin: -16px 0 20px; color: var(--match-muted); font-size: 11px; }
 .match-results .home-actions { margin-top: 20px; }
 .match-results .action-button { text-decoration: none; }
 .challenge-footer nav { display: flex; gap: 18px; }

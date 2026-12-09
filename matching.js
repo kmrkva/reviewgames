@@ -2,6 +2,7 @@
   "use strict";
 
   const root = document.getElementById("matching-root");
+  const ATTEMPT_STORAGE_KEY = "cb_matching_attempt_count_v1";
   const principles = [
     { key: "scarcity", label: "Scarcity", match: "Emphasize genuinely limited availability or a limited-time opportunity." },
     { key: "social-proof", label: "Social proof", match: "Show that many other people use, recommend, or approve of the product." },
@@ -40,6 +41,7 @@
   let game = null;
   let tick = null;
   let clearMistake = null;
+  let fallbackAttemptCount = 0;
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -66,6 +68,18 @@
     return pairPalettes[group][index];
   }
 
+  function nextAttemptNumber() {
+    try {
+      const previous = Number.parseInt(window.localStorage.getItem(ATTEMPT_STORAGE_KEY) || "0", 10);
+      const next = (Number.isFinite(previous) ? previous : 0) + 1;
+      window.localStorage.setItem(ATTEMPT_STORAGE_KEY, String(next));
+      return next;
+    } catch (error) {
+      fallbackAttemptCount += 1;
+      return fallbackAttemptCount;
+    }
+  }
+
   function renderHome() {
     stopClock();
     root.innerHTML = `
@@ -89,6 +103,7 @@
 
   function startGame() {
     game = {
+      attemptNumber: nextAttemptNumber(),
       startTime: Date.now(),
       elapsedSeconds: 0,
       mistakes: 0,
@@ -235,8 +250,9 @@
       <section class="challenge-screen match-results">
         <p class="eyebrow">${perfect ? "PERFECT ROUND" : "ROUND COMPLETE"} · ${correctPairs} OF ${totalPairs} CORRECT</p>
         <div class="win-banner ${perfect ? "score-perfect" : "score-imperfect"}"><span class="win-check" aria-hidden="true">${perfect ? "✓" : "×"}</span><div><h1>${perfect ? "All matches correct." : "Not a perfect round."}</h1><p>${perfect ? "Raise your hand and show Prof Mrkva this screen." : "Your pairings are locked. Restart the round to try again."}</p></div></div>
-        <div class="score-grid"><div><span class="eyebrow">TIME</span><strong>${formatTime(game.elapsedSeconds)}</strong></div><div><span class="eyebrow">CORRECT PAIRS</span><strong>${correctPairs} / ${totalPairs}</strong></div><div><span class="eyebrow">INCORRECT PAIRINGS</span><strong>${game.mistakes}</strong></div></div>
+        <div class="score-grid"><div><span class="eyebrow">ATTEMPT</span><strong>#${game.attemptNumber}</strong></div><div><span class="eyebrow">TIME</span><strong>${formatTime(game.elapsedSeconds)}</strong></div><div><span class="eyebrow">CORRECT PAIRS</span><strong>${correctPairs} / ${totalPairs}</strong></div><div><span class="eyebrow">INCORRECT PAIRINGS</span><strong>${game.mistakes}</strong></div></div>
         <p class="winner-note">${perfect ? "The instructor will confirm who finished first." : "A perfect score is required to win."}</p>
+        <p class="attempt-note">Attempt number is stored in this browser on this device.</p>
         <div class="home-actions"><button class="action-button action-primary" id="play-again">Play again<span aria-hidden="true">↻</span></button><a class="action-button action-secondary" href="survivor.html">Back to category challenge</a></div>
       </section>`;
     document.getElementById("play-again").addEventListener("click", startGame);
