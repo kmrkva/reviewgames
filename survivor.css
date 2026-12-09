@@ -168,6 +168,7 @@ button.challenge-option { font-weight: 500; }
 .hub-option p:not(.eyebrow) { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
 .hub-option .action-button { margin-top: auto; text-decoration: none; }
 .hub-practice { color: var(--green); font-size: 13px; text-underline-offset: 3px; }
+.hub-practice-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 
 @media (max-width: 700px) {
   .challenge-shell { width: min(100% - 32px, 560px); }
